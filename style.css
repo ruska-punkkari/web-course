@@ -1,18 +1,119 @@
 :root {
-  --vihrea: #1f3a2c;
-  --vihrea-tumma: #142a1f;
-  --vihrea-vaalea: #2f5440;
-  --kerma: #f6f0e1;
-  --kerma-tumma: #e9dfc6;
-  --sinappi: #d4a321;
-  --teksti: #1d241f;
-  --virhe: #a8321e;
-  --ok: #2d6a40;
+  --vihrea: #1f3a2c;        
+  --vihrea-tumma: #142a1f;  
+  --vihrea-vaalea: #2f5440; 
+  --kerma: #f6f0e1;         
+  --kerma-tumma: #e9dfc6;   
+  --sinappi: #d4a321;       
+  --teksti: #1d241f;        
+  --virhe: #a8321e;         
+  --ok: #2d6a40;            
 }
 
 body {
   background-color: var(--kerma);
   color: var(--teksti);
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;            
+  flex-wrap: wrap;                
+  gap: 12px;
+  padding: 12px 20px;
+  background-color: var(--vihrea);
+  border-bottom: 5px solid var(--sinappi);
+}
+
+header h1 {
+  color: var(--kerma);
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none; 
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: var(--kerma);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--sinappi);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px;
+  margin-top: 40px;
+  background-color: var(--vihrea-tumma);
+}
+
+footer p,
+footer a {
+  color: var(--kerma);
+  margin: 0;
+}
+
+.palvelut {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.palvelut li {
+  background-color: #fffdf7;
+  border-left: 5px solid var(--sinappi);
+  padding: 16px;
+  border-radius: 6px;
+}
+
+.lomake {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.lomake .leve,
+.lomake .tila,
+.lomake button {
+  grid-column: 1 / -1;
+}
+
+.kentta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .lomake {
+    grid-template-columns: 1fr;
+  }
 }
 
 h1 {
