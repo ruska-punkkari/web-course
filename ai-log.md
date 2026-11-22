@@ -1,16 +1,30 @@
 # AI-loki
 
 ## Tekoäly teki
-Pyysin tekoälyä kirjoittamaan tekstisisällön sivulle.
-about.html huoltopyyntölomakkeen tarkistus ja JavaScript
-style.css: värimuuttujat, lomakkeen tyyli ja myös apua flexin ja gridin kanssa.
+- Tekstisisällön sivuille
+- Lomakkeen tarkistukset (script.js): virheilmoitukset kenttien alle, tunnistaa jos puhelinnumero on rekisterikentässä tai toisin päin, estää menneen päivän ja sunnuntain
+- Lomakkeen yhteenvedon lähetyksen jälkeen
+- Dark moden (light-dark() ja theme.js)
+- Y2K-tyylin CSS:n
+- Logon
+- MP3-soittimen (player.js) ja taustamusiikin
+- Moodboardin asettelu fiksummaksi/helppolukuisemmaksi
 
 ## Itse tein
-Sivujen rakenteen.
-Korjaukset palautteen perusteella.
+- Sivujen rakenteen ja ensimmäisen version CSS:stä
+- Valitsin että header tehdään Laulajan Autokorjaamon sivun mallin mukaan (laulajanautokorjaamo.fi)
+- Päätin Y2K-tyylistä
+- Pyysin logoon auton
+- Keksin MP3-soittimen ja että sen saa helposti pois päältä
+- Korjasin opettajan palautteen perusteella: värimuuttujat nimetty käyttötarkoituksen mukaan, lisätty dark mode ja moodboard
+- Kävin läpi ja testasin tekoälyn tekemät jutut
+- Muokkasin moodboardin tekstiä omalle tyylille
 
 ## Mitä opin
-Flex on yhteen suuntaan, grid kahteen.
+- Flex on yhteen suuntaan, grid kahteen
+- Muuttujat kannattaa nimetä sen mukaan mihin niitä käytetään, ei värin mukaan. Muuten pitää muuttaa joka paikkaan jos väri vaihtuu
+- light-dark() valitsee värin color-scheme-asetuksen mukaan, niin jokainen väri pitää määritellä vain kerran
 
 ## Mitä vielä harjoitella
-JavaScriptiä.
+- JavaScriptiä, varsinkin lomakkeen tarkistusta
+- Saavutettavuutta (aria-attribuutit)

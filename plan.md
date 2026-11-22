@@ -1,13 +1,41 @@
-Toimeksianto 59
+# Suunnitelma – Toimeksianto 59, Autokorjaamo Hakola
+## Asiakas
+Pieni perheyritys Kauhavalla (isä ja poika). Huollot, jarrut, renkaat, katsastuskuntoon laitto ja yleiskorjaukset. Myös pakettiautot ja maatalousajoneuvot.
 
-Hyvää päivää.
+## Ongelma
+Puhelut, joissa tiedot ovat puutteellisia. Asiakkaat ovat pyytäneet jo mennyttä päivää, ja yksi kirjoitti puhelinnumeron rekisterinumerokenttään.
 
-Autokorjaamo Hakola on pieni korjaamo Kauhavalla, ja sitä pyöritämme minä ja poikani. Teemme huoltoja, jarruja, renkaita, katsastuskuntoon laittoa ja yleisiä korjauksia, myös pakettiautoille ja maatalousajoneuvoille.
+## Tavoite
+Asiakas lähettää huoltopyynnön verkossa. Lomake huomaa virheet ja kertoo selvästi, kun pyyntö on valmis. Korjaamo soittaa takaisin ja vahvistaa ajan. IT-kumppani yhdistää lomakkeen sähköpostiin myöhemmin.
 
-Saamme liikaa puheluita, joissa tiedot ovat puutteellisia, joten haluamme asiakkaiden lähettävän huoltopyynnön verkossa: auton rekisterinumero, vian kuvaus, yhteystiedot ja toivottu päivä. Viime kuussa joku pyysi päivää, joka oli jo mennyt, ja joku toinen kirjoitti puhelinnumeronsa rekisterinumerokenttään, joten lomakkeen pitää huomata tällaiset virheet. Soitamme takaisin ja vahvistamme ajan. IT-kumppanimme yhdistää lomakkeen sähköpostiimme myöhemmin; nyt sen pitää huomata virheet ja kertoa selvästi, että pyyntö on valmis.
+## Sivut
+| Tiedosto | Sisältö |
+|---|---|
+| index.html | Etusivu: kuka, mitä tehdään, miten huoltoon pääsee |
+| listing.html | Palvelut ja suuntaa-antavat hinnat |
+| about.html | Huoltopyyntölomake |
+| contact.html | Yhteystiedot, aukioloajat, ajanvaraus |
 
-Myös luettelo palveluistamme suuntaa-antavine hintoineen olisi hyvä. Olemme auki arkisin, ja lauantaisin sopimuksen mukaan.
+## Lomakkeen kentät ja tarkistukset
+| Kenttä | Pakollinen | Tarkistus |
+|---|---|---|
+| Rekisterinumero | kyllä | muoto ABC-123, huomaa jos kenttään on kirjoitettu puhelinnumero |
+| Ajoneuvo | ei | henkilöauto / pakettiauto / maatalousajoneuvo |
+| Vian kuvaus | kyllä | vähintään 10 merkkiä |
+| Nimi | kyllä | ei tyhjä |
+| Puhelinnumero | kyllä | suomalainen numero, huomaa jos kenttään on kirjoitettu rekisterinumero |
+| Sähköposti | ei | oikea muoto, jos täytetty |
+| Toivottu päivä | kyllä | ei mennyttä päivää, ei sunnuntaita, lauantaista muistutus |
 
-Värit tummanvihreä ja kermanvalkoinen, ripaus sinapinkeltaista.
+Virheilmoitus näkyy kentän alla omin sanoin. Kun kaikki on kunnossa, lomake näyttää "Pyyntö on valmis lähetettäväksi". Lähetyksen jälkeen asiakas näkee yhteenvedon tiedoistaan ja voi korjata niitä.
 
-Ystävällisin terveisin, Hakola
+## Ulkoasu
+- Tummanvihreä #1f3a2c (header, otsikot)
+- Kermanvalkoinen #f6f0e1 (tausta)
+- Sinapinkeltainen #d4a321 (korostukset, napit, headerin alareuna)
+
+## Tarkistettava asiakkaalta
+- Osoite, puhelinnumero ja sähköposti (nyt esimerkkitiedot)
+- Tarkat aukioloajat arkisin (briefissä vain "arkisin")
+- Hinnat (nyt arvioita)
+- Saako sivulle kuvia korjaamosta ja tekijöistä

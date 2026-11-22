@@ -6,19 +6,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Palvelut ja hinnat – Autokorjaamo Hakola</title>
     <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="player.js" defer></script>
 </head>
 
 <body>
     <header>
-        <h1>Autokorjaamo Hakola</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Etusivu</a></li>
-                <li><a href="about.html">Tilaa huolto</a></li>
-                <li><a href="contact.html">Ota yhteyttä</a></li>
-                <li><a href="listing.html" aria-current="page">Palvelut ja hinnat</a></li>
-            </ul>
+        <div class="ylapalkki">
+            <div class="palkki-sisalto">
+                <h1 class="brand-otsikko"><a href="index.html" class="brand"><img src="images/logo.png" alt="" width="40" height="40">Autokorjaamo Hakola</a></h1>
+                <div class="ylapalkki-tiedot">
+                    <a href="tel:+358401234567">040 123 4567</a>
+                    <div class="soitin" role="group" aria-label="Taustamusiikki">
+                        <button type="button" id="soitin-play" class="soitin-nappi" aria-label="Soita taustamusiikki">▶</button>
+                        <button type="button" id="soitin-stop" class="soitin-nappi" aria-label="Pysäytä">■</button>
+                        <div class="soitin-naytto" aria-hidden="atrue">
+                            <span class="soitin-eq"><i></i><i></i><i></i></span>
+                            <span class="soitin-nimi"><span>Hakola FM ♪ Korjaamoblues ♪ Hakola FM ♪ Korjaamoblues ♪</span></span>
+                        </div>
+                        <label class="soitin-volume">
+                            <span class="piilotettu">Äänenvoimakkuus</span>
+                            <input type="range" id="soitin-volume" min="0" max="1" step="0.05" value="0.4">
+                        </label>
+                        <audio id="soitin-audio" src="audio/korjaamoblues.mp3" loop preload="metadata"></audio>
+                    </div>
+                    <button type="button" id="teemanappi" class="teemanappi">Teema</button>
+                </div>
+            </div>
+        </div>
+        <nav class="navipalkki" aria-label="Päävalikko">
+            <div class="palkki-sisalto">
+                <ul>
+                    <li><a href="index.html">Etusivu</a></li>
+                    <li><a href="listing.html" aria-current="page">Palvelut ja hinnat</a></li>
+                    <li><a href="contact.html">Ota yhteyttä</a></li>
+                </ul>
+                <a href="about.html" class="nappi">Tilaa huolto</a>
+            </div>
         </nav>
+        <div class="tiedote" role="note">
+            <p>★ Huoltopyynnöt nyt myös verkossa! ★ Soitamme takaisin ja vahvistamme ajan ★ Henkilöautot, pakettiautot ja maatalousajoneuvot ★</p>
+        </div>
     </header>
 
     <main>
@@ -71,7 +99,7 @@
                 </tbody>
             </table>
 
-            <p><a href="about.html">Tee huoltopyyntö</a></p>
+            <p><a href="about.html" class="nappi">Tee huoltopyyntö</a></p>
         </section>
     </main>
 
@@ -80,6 +108,7 @@
         <p>Puhelin: <a href="tel:+358401234567">040 123 4567</a> | Sähköposti: <a
                 href="mailto:info@hakola.example">info@hakola.example</a></p>
         <p>Avoinna ma–pe 8–17, la sopimuksen mukaan</p>
+        <p class="merkit"><span class="merkki">Perheyritys</span><span class="merkki merkki-vihrea">Kauhava ✦ Pohjanmaa</span></p>
     </footer>
 </body>
 
