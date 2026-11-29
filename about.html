@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tilaa huolto – Autokorjaamo Hakola</title>
+    <title>Meistä – Autokorjaamo Hakola</title>
     <link rel="stylesheet" href="style.css">
-    <script src="theme.js"></script>
+    <script src="theme.js" defer></script>
     <script src="player.js" defer></script>
-    <script src="script.js" defer></script>
+    <script src="valikko.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="asiakas.js" defer></script>
 </head>
 <body>
     <header>
@@ -37,10 +39,23 @@
             <div class="palkki-sisalto">
                 <ul>
                     <li><a href="index.html">Etusivu</a></li>
-                    <li><a href="listing.html">Palvelut ja hinnat</a></li>
+                    <li>
+                        <button type="button" class="valikkonappi" popovertarget="palveluvalikko">Palvelut <span aria-hidden="true">▾</span></button>
+                        <div id="palveluvalikko" class="valikko" popover>
+                            <ul>
+                                <li><a href="listing.html">Kaikki palvelut ja hinnat</a></li>
+                                <li><a href="listing.html?haku=huolto">Huollot</a></li>
+                                <li><a href="listing.html?haku=jarru">Jarrut</a></li>
+                                <li><a href="listing.html?haku=renkaa">Renkaat</a></li>
+                                <li><a href="listing.html?haku=katsastus">Katsastus</a></li>
+                                <li><a href="listing.html?haku=maatalous">Maatalouskoneet</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="about.html" aria-current="page">Meistä</a></li>
                     <li><a href="contact.html">Ota yhteyttä</a></li>
                 </ul>
-                <a href="about.html" class="nappi" aria-current="page">Tilaa huolto</a>
+                <a href="contact.html#huoltopyynto" class="nappi">Tilaa huolto</a>
             </div>
         </nav>
         <div class="tiedote" role="note">
@@ -50,78 +65,26 @@
 
     <main>
         <section>
-            <h2>Huoltopyyntö</h2>
-            <p>Täytä lomake, niin soitamme ja sovimme ajan. Mitä tarkemmin kuvaat vian, sitä nopeammin osaamme varata oikeat osat ja ajan.</p>
-            <p>Tähdellä (*) merkityt kentät ovat pakollisia.</p>
+            <h2>Meistä</h2>
+            <p>Autokorjaamo Hakola on pieni perheyritys Kauhavalla. Korjaamoa pyöritetään kahdestaan, joten tiedät aina, kuka autoasi korjaa.</p>
+            <p>Teemme huollot, jarrut, renkaat, katsastuskuntoon laiton ja yleiset korjaukset. Henkilöautojen lisäksi korjaamme myös pakettiautoja ja maatalousajoneuvoja.</p>
+        </section>
 
-            <form id="lomake" class="lomake" novalidate>
-                <div class="kentta">
-                    <label for="rekisteri">Rekisterinumero *</label>
-                    <input type="text" id="rekisteri" name="rekisteri" required placeholder="ABC-123" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="rekisteri-virhe">
-                    <p class="virhe" id="rekisteri-virhe" aria-live="polite"></p>
-                </div>
-
-                <div class="kentta">
-                    <label for="ajoneuvo">Ajoneuvo</label>
-                    <select id="ajoneuvo" name="ajoneuvo">
-                        <option>Henkilöauto</option>
-                        <option>Pakettiauto</option>
-                        <option>Maatalousajoneuvo</option>
-                    </select>
-                </div>
-
-                <div class="kentta leve">
-                    <label for="vika">Vian kuvaus *</label>
-                    <textarea id="vika" name="vika" required rows="5" placeholder="Mitä autossa tapahtuu? Milloin vika ilmenee?" aria-describedby="vika-virhe"></textarea>
-                    <p class="virhe" id="vika-virhe" aria-live="polite"></p>
-                </div>
-
-                <div class="kentta">
-                    <label for="nimi">Nimi *</label>
-                    <input type="text" id="nimi" name="nimi" required autocomplete="name" aria-describedby="nimi-virhe">
-                    <p class="virhe" id="nimi-virhe" aria-live="polite"></p>
-                </div>
-
-                <div class="kentta">
-                    <label for="puhelin">Puhelinnumero *</label>
-                    <input type="tel" id="puhelin" name="puhelin" required placeholder="040 123 4567" autocomplete="tel" aria-describedby="puhelin-virhe">
-                    <p class="virhe" id="puhelin-virhe" aria-live="polite"></p>
-                </div>
-
-                <div class="kentta">
-                    <label for="sahkoposti">Sähköposti</label>
-                    <input type="email" id="sahkoposti" name="sahkoposti" autocomplete="email" aria-describedby="sahkoposti-virhe">
-                    <p class="virhe" id="sahkoposti-virhe" aria-live="polite"></p>
-                </div>
-
-                <div class="kentta">
-                    <label for="paiva">Toivottu päivä *</label>
-                    <input type="date" id="paiva" name="paiva" required aria-describedby="paiva-ohje paiva-virhe">
-                    <small id="paiva-ohje">Arkipäivä. Lauantai sopimuksen mukaan, sunnuntaisin suljettu.</small>
-                    <p class="virhe" id="paiva-virhe" aria-live="polite"></p>
-                </div>
-
-                <p class="tila" aria-live="polite">
-                    <span class="kesken">Täytä kaikki pakolliset kentät.</span>
-                    <span class="valmis">✓ Pyyntö on valmis lähetettäväksi.</span>
-                </p>
-
-                <button type="submit">Lähetä huoltopyyntö</button>
-            </form>
-
-            <div id="vahvistus" class="vahvistus" tabindex="-1" hidden>
-                <h3>Kiitos, huoltopyyntösi on valmis!</h3>
-                <p>Soitamme sinulle arkipäivän aikana ja vahvistamme ajan. Tarkista vielä, että tiedot ovat oikein:</p>
-                <dl id="yhteenveto"></dl>
-                <button type="button" id="muokkaa">Korjaa tietoja</button>
-            </div>
+        <section>
+            <h2>Näin pääset huoltoon</h2>
+            <ol>
+                <li>Lähetä huoltopyyntö verkossa tai soita.</li>
+                <li>Soitamme takaisin ja vahvistamme ajan.</li>
+                <li>Tuo auto korjaamolle sovittuna päivänä.</li>
+            </ol>
+            <p><a href="contact.html#huoltopyynto" class="nappi">Tee huoltopyyntö</a></p>
         </section>
     </main>
 
     <footer>
-        <p>Autokorjaamo Hakola, Korjaamotie 12, 62200 Kauhava</p>
+        <p><span data-asiakas="company">Autokorjaamo Hakola</span>, <span data-asiakas="address">Teollisuustie 8, 62200 Kauhava</span></p>
         <p>Puhelin: <a href="tel:+358401234567">040 123 4567</a> | Sähköposti: <a href="mailto:info@hakola.example">info@hakola.example</a></p>
-        <p>Avoinna ma–pe 8–17, la sopimuksen mukaan</p>
+        <p>Avoinna: <span data-asiakas="hours">ma–pe 7.30–16.30, la sopimuksen mukaan</span></p>
         <p class="merkit"><span class="merkki">Perheyritys</span><span class="merkki merkki-vihrea">Kauhava ✦ Pohjanmaa</span></p>
     </footer>
 </body>

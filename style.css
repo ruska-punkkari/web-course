@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 :root {
   color-scheme: light dark;
 
@@ -205,8 +207,8 @@ textarea:focus-visible {
   padding: 0;
 }
 
-.navipalkki ul a,
-.navipalkki ul a:visited {
+.navipalkki > .palkki-sisalto > ul > li > a,
+.navipalkki > .palkki-sisalto > ul > li > a:visited {
   display: inline-block;
   color: var(--navinappi-teksti);
   text-decoration: none;
@@ -218,11 +220,11 @@ textarea:focus-visible {
   border-color: var(--bevel-vaalea) var(--bevel-tumma) var(--bevel-tumma) var(--bevel-vaalea);
 }
 
-.navipalkki ul a:hover {
+.navipalkki > .palkki-sisalto > ul > li > a:hover {
   color: var(--linkki-hover);
 }
 
-.navipalkki ul a[aria-current="page"] {
+.navipalkki > .palkki-sisalto > ul > li > a[aria-current="page"] {
   border-color: var(--bevel-tumma) var(--bevel-vaalea) var(--bevel-vaalea) var(--bevel-tumma);
   background: var(--pinta-raita);
   color: var(--otsikko);
@@ -345,7 +347,7 @@ main > section > h2:first-child {
 }
 
 main > section > h2:first-child::after {
-  content: "_ â–¡ Ã—" / "";
+  content: "_ \25A1  \D7" / "";
   font-family: var(--font-body);
   font-size: var(--font-size-small);
   letter-spacing: 0.4em;
@@ -403,7 +405,7 @@ main > section > h2:first-child::after {
 }
 
 .palvelut li::before {
-  content: "Â» " / "";
+  content: "\BB  " / "";
   color: var(--korostus-tumma);
 }
 
@@ -445,7 +447,6 @@ tbody tr:hover {
 td:last-child,
 th:last-child {
   text-align: right;
-  white-space: nowrap;
 }
 
 .lomake {
@@ -758,4 +759,163 @@ footer a:visited {
   .soitin-naytto {
     width: auto;
   }
+}
+.suodattimet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3) var(--spacing-4);
+  padding: var(--spacing-3);
+  margin-bottom: var(--spacing-2);
+  background: linear-gradient(to bottom, var(--navipalkki-ylla), var(--navipalkki-alla));
+  border: 2px solid;
+  border-color: var(--bevel-vaalea) var(--bevel-tumma) var(--bevel-tumma) var(--bevel-vaalea);
+}
+
+.suodattimet .kentta {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.suodattimet input,
+.suodattimet select {
+  width: 100%;
+  min-width: 0;
+}
+
+.suodattimet label {
+  color: var(--navinappi-teksti);
+}
+
+.tilanne {
+  font-weight: 700;
+  font-size: var(--font-size-small);
+  padding: var(--spacing-1) var(--spacing-2);
+  background-color: var(--pinta-raita);
+  border-left: 4px solid var(--korostus);
+}
+
+.taulukko-kaari {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+tbody tr[hidden] {
+  display: none;
+}
+
+.valikkonappi {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--navinappi-teksti);
+  text-shadow: none;
+  padding: var(--spacing-1) var(--spacing-4);
+  background: linear-gradient(to bottom, var(--pinta), var(--pinta-raita));
+  border: 2px solid;
+  border-color: var(--bevel-vaalea) var(--bevel-tumma) var(--bevel-tumma) var(--bevel-vaalea);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.valikkonappi:hover {
+  color: var(--linkki-hover);
+  filter: none;
+}
+
+.valikkonappi.nykyinen,
+.valikkonappi:has(+ .valikko:popover-open) {
+  border-color: var(--bevel-tumma) var(--bevel-vaalea) var(--bevel-vaalea) var(--bevel-tumma);
+  background: var(--pinta-raita);
+  color: var(--otsikko);
+  transform: none;
+}
+
+.valikko {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 2px;
+  min-width: 240px;
+  color: var(--teksti);
+  background-color: var(--pinta);
+  border: 2px solid;
+  border-color: var(--bevel-vaalea) var(--bevel-tumma) var(--bevel-tumma) var(--bevel-vaalea);
+  box-shadow: 4px 4px 0 var(--varjo);
+}
+
+.valikko ul {
+  display: block;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.valikko a,
+.valikko a:visited {
+  display: block;
+  padding: var(--spacing-2) var(--spacing-3);
+  color: var(--teksti);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.valikko a:hover,
+.valikko a:focus-visible {
+  background: linear-gradient(to right, var(--otsikkopalkki-alku), var(--otsikkopalkki-loppu));
+  color: var(--otsikkopalkki-teksti);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  th,
+  td {
+    padding: var(--spacing-1) var(--spacing-2);
+  }
+
+  main {
+    padding: 0 var(--spacing-2);
+  }
+
+  main > section {
+    padding: 0 var(--spacing-2) var(--spacing-3);
+  }
+
+  main > section > h2:first-child {
+    margin: 0 calc(-1 * var(--spacing-2)) var(--spacing-3);
+  }
+}
+
+.tilanne-virhe {
+  color: var(--virhe);
+  border-left-color: var(--virhe);
+}
+
+.palvelu-nimi {
+  display: block;
+  font-weight: 700;
+}
+
+.palvelu-sisaltaa {
+  display: block;
+  color: var(--teksti-heikko);
+}
+
+tbody[aria-busy="true"] {
+  opacity: 0.5;
+}
+
+.poikkeus {
+  font-weight: 700;
+  color: var(--virhe);
+}
+
+.aukioloajat {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-large);
+  font-weight: 700;
+  color: var(--otsikko);
+}
+
+td.palvelu-kesto {
+  white-space: nowrap;
 }

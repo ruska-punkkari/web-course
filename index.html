@@ -6,8 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autokorjaamo Hakola</title>
     <link rel="stylesheet" href="style.css">
-    <script src="theme.js"></script>
+    <script src="theme.js" defer></script>
     <script src="player.js" defer></script>
+    <script src="valikko.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="asiakas.js" defer></script>
 </head>
 
 <body>
@@ -38,10 +41,23 @@
             <div class="palkki-sisalto">
                 <ul>
                     <li><a href="index.html" aria-current="page">Etusivu</a></li>
-                    <li><a href="listing.html">Palvelut ja hinnat</a></li>
+                    <li>
+                        <button type="button" class="valikkonappi" popovertarget="palveluvalikko">Palvelut <span aria-hidden="true">▾</span></button>
+                        <div id="palveluvalikko" class="valikko" popover>
+                            <ul>
+                                <li><a href="listing.html">Kaikki palvelut ja hinnat</a></li>
+                                <li><a href="listing.html?haku=huolto">Huollot</a></li>
+                                <li><a href="listing.html?haku=jarru">Jarrut</a></li>
+                                <li><a href="listing.html?haku=renkaa">Renkaat</a></li>
+                                <li><a href="listing.html?haku=katsastus">Katsastus</a></li>
+                                <li><a href="listing.html?haku=maatalous">Maatalouskoneet</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="about.html">Meistä</a></li>
                     <li><a href="contact.html">Ota yhteyttä</a></li>
                 </ul>
-                <a href="about.html" class="nappi">Tilaa huolto</a>
+                <a href="contact.html#huoltopyynto" class="nappi">Tilaa huolto</a>
             </div>
         </nav>
         <div class="tiedote" role="note">
@@ -59,18 +75,17 @@
         <section class="infopalkki" aria-label="Yhteystiedot lyhyesti">
             <div>
                 <p class="infopalkki-otsikko">Osoite</p>
-                <p class="infopalkki-arvo">Korjaamotie 12<br>62200 Kauhava</p>
+                <p class="infopalkki-arvo" data-asiakas="address">Teollisuustie 8, 62200 Kauhava</p>
             </div>
             <div>
                 <p class="infopalkki-otsikko">Avoinna</p>
-                <p class="infopalkki-arvo">Ma–pe 8–17</p>
-                <p>La sopimuksen mukaan</p>
+                <p class="infopalkki-arvo" data-asiakas="hours">ma–pe 7.30–16.30, la sopimuksen mukaan</p>
             </div>
             <div>
                 <p class="infopalkki-otsikko">Ota yhteyttä</p>
                 <p class="napit">
                     <a href="tel:+358401234567" class="nappi">040 123 4567</a>
-                    <a href="about.html" class="nappi nappi-toissijainen">Tilaa huolto</a>
+                    <a href="contact.html#huoltopyynto" class="nappi nappi-toissijainen">Tilaa huolto</a>
                 </p>
             </div>
         </section>
@@ -92,15 +107,15 @@
             <h2>Miten huoltoon pääsee</h2>
             <p>Täytä huoltopyyntö verkossa: kerro rekisterinumero, vika ja toivottu päivä. Soitamme sinulle takaisin ja
                 vahvistamme ajan.</p>
-            <p><a href="about.html" class="nappi">Tee huoltopyyntö</a></p>
+            <p><a href="contact.html#huoltopyynto" class="nappi">Tee huoltopyyntö</a></p>
         </section>
     </main>
 
     <footer>
-        <p>Autokorjaamo Hakola, Korjaamotie 12, 62200 Kauhava</p>
+        <p><span data-asiakas="company">Autokorjaamo Hakola</span>, <span data-asiakas="address">Teollisuustie 8, 62200 Kauhava</span></p>
         <p>Puhelin: <a href="tel:+358401234567">040 123 4567</a> | Sähköposti: <a
                 href="mailto:info@hakola.example">info@hakola.example</a></p>
-        <p>Avoinna ma–pe 8–17, la sopimuksen mukaan</p>
+        <p>Avoinna: <span data-asiakas="hours">ma–pe 7.30–16.30, la sopimuksen mukaan</span></p>
         <p class="merkit"><span class="merkki">Perheyritys</span><span class="merkki merkki-vihrea">Kauhava ✦ Pohjanmaa</span></p>
     </footer>
 </body>

@@ -6,9 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Palvelut ja hinnat – Autokorjaamo Hakola</title>
     <link rel="stylesheet" href="style.css">
-    <script src="theme.js"></script>
+    <script src="theme.js" defer></script>
     <script src="player.js" defer></script>
-</head>
+    <script src="valikko.js" defer></script>
+    <script src="api.js" defer></script>
+    <script src="asiakas.js" defer></script>
+    <script src="listing.js" defer></script>
+    </head>
 
 <body>
     <header>
@@ -20,7 +24,7 @@
                     <div class="soitin" role="group" aria-label="Taustamusiikki">
                         <button type="button" id="soitin-play" class="soitin-nappi" aria-label="Soita taustamusiikki">▶</button>
                         <button type="button" id="soitin-stop" class="soitin-nappi" aria-label="Pysäytä">■</button>
-                        <div class="soitin-naytto" aria-hidden="atrue">
+                        <div class="soitin-naytto" aria-hidden="true">
                             <span class="soitin-eq"><i></i><i></i><i></i></span>
                             <span class="soitin-nimi"><span>Hakola FM ♪ Korjaamoblues ♪ Hakola FM ♪ Korjaamoblues ♪</span></span>
                         </div>
@@ -38,10 +42,23 @@
             <div class="palkki-sisalto">
                 <ul>
                     <li><a href="index.html">Etusivu</a></li>
-                    <li><a href="listing.html" aria-current="page">Palvelut ja hinnat</a></li>
+                    <li>
+                        <button type="button" class="valikkonappi nykyinen" popovertarget="palveluvalikko">Palvelut <span aria-hidden="true">▾</span></button>
+                        <div id="palveluvalikko" class="valikko" popover>
+                            <ul>
+                                <li><a href="listing.html">Kaikki palvelut ja hinnat</a></li>
+                                <li><a href="listing.html?haku=huolto">Huollot</a></li>
+                                <li><a href="listing.html?haku=jarru">Jarrut</a></li>
+                                <li><a href="listing.html?haku=renkaa">Renkaat</a></li>
+                                <li><a href="listing.html?haku=katsastus">Katsastus</a></li>
+                                <li><a href="listing.html?haku=maatalous">Maatalouskoneet</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="about.html">Meistä</a></li>
                     <li><a href="contact.html">Ota yhteyttä</a></li>
                 </ul>
-                <a href="about.html" class="nappi">Tilaa huolto</a>
+                <a href="contact.html#huoltopyynto" class="nappi">Tilaa huolto</a>
             </div>
         </nav>
         <div class="tiedote" role="note">
@@ -52,62 +69,74 @@
     <main>
         <section>
             <h2>Palvelut ja hinnat</h2>
-            <p>Hinnat ovat suuntaa-antavia ja sisältävät työn. Osat laskutetaan erikseen. Tarkka hinta selviää, kun
-                olemme nähneet auton.</p>
+            <p>Hinnat ovat suuntaa-antavia alkaen-hintoja. Tarkka hinta selviää, kun olemme nähneet auton.</p>
 
-            <table>
-                <caption>Hinnasto (sis. alv)</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Palvelu</th>
-                        <th scope="col">Hinta alkaen</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Määräaikaishuolto</td>
-                        <td>150 €</td>
-                    </tr>
-                    <tr>
-                        <td>Öljynvaihto</td>
-                        <td>70 €</td>
-                    </tr>
-                    <tr>
-                        <td>Jarrupalojen vaihto (akseli)</td>
-                        <td>120 €</td>
-                    </tr>
-                    <tr>
-                        <td>Renkaanvaihto (4 kpl)</td>
-                        <td>40 €</td>
-                    </tr>
-                    <tr>
-                        <td>Renkaiden tasapainotus</td>
-                        <td>50 €</td>
-                    </tr>
-                    <tr>
-                        <td>Katsastuskuntoon laitto</td>
-                        <td>60 €/h</td>
-                    </tr>
-                    <tr>
-                        <td>Yleiskorjaukset</td>
-                        <td>60 €/h</td>
-                    </tr>
-                    <tr>
-                        <td>Paketti- ja maatalousajoneuvot</td>
-                        <td>Kysy tarjous</td>
-                    </tr>
-                </tbody>
-            </table>
+            <noscript>
+                <p class="tilanne">Palveluluettelo tarvitsee JavaScriptin. Soita meille, niin kerromme hinnat: <a href="tel:+358401234567">040 123 4567</a>.</p>
+            </noscript>
 
-            <p><a href="about.html" class="nappi">Tee huoltopyyntö</a></p>
+            <div class="suodattimet" role="search" aria-label="Hae ja suodata palveluita">
+                <div class="kentta">
+                    <label for="haku">Hae palvelua</label>
+                    <input type="search" id="haku" placeholder="esim. jarru" autocomplete="off">
+                </div>
+                <div class="kentta">
+                    <label for="sisaltaa">Hintaan sisältyy</label>
+                    <select id="sisaltaa">
+                        <option value="">Kaikki palvelut</option>
+                    </select>
+                </div>
+                <div class="kentta">
+                    <label for="jarjestys">Järjestä</label>
+                    <select id="jarjestys">
+                        <option value="oletus">Oletus</option>
+                        <option value="halvin">Halvin ensin</option>
+                        <option value="kallein">Kallein ensin</option>
+                        <option value="lyhin">Nopein ensin</option>
+                        <option value="nimi">Nimen mukaan (A–Ö)</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="tilanne" class="tilanne" role="status">Ladataan palveluita…</p>
+            <p id="virhetoiminnot" hidden><button type="button" id="yrita-uudelleen" class="nappi">Yritä uudelleen</button></p>
+
+            <div class="taulukko-kaari" id="taulukko" hidden>
+                <table>
+                    <caption>Hinnasto (sis. alv)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Palvelu</th>
+                            <th scope="col">Kesto</th>
+                            <th scope="col">Hinta alkaen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="palvelut"></tbody>
+                </table>
+            </div>
+
+            <template id="rivipohja">
+                <tr>
+                    <td>
+                        <span class="palvelu-nimi"></span>
+                        <small class="palvelu-sisaltaa"></small>
+                    </td>
+                    <td class="palvelu-kesto"></td>
+                    <td class="palvelu-hinta"></td>
+                </tr>
+            </template>
+
+            <p id="lisaa-rivi" hidden><button type="button" id="nayta-lisaa" class="nappi nappi-toissijainen">Näytä lisää palveluita</button></p>
+
+            <p><a href="contact.html#huoltopyynto" class="nappi">Tee huoltopyyntö</a></p>
         </section>
     </main>
 
     <footer>
-        <p>Autokorjaamo Hakola, Korjaamotie 12, 62200 Kauhava</p>
+        <p><span data-asiakas="company">Autokorjaamo Hakola</span>, <span data-asiakas="address">Teollisuustie 8, 62200 Kauhava</span></p>
         <p>Puhelin: <a href="tel:+358401234567">040 123 4567</a> | Sähköposti: <a
                 href="mailto:info@hakola.example">info@hakola.example</a></p>
-        <p>Avoinna ma–pe 8–17, la sopimuksen mukaan</p>
+        <p>Avoinna: <span data-asiakas="hours">ma–pe 7.30–16.30, la sopimuksen mukaan</span></p>
         <p class="merkit"><span class="merkki">Perheyritys</span><span class="merkki merkki-vihrea">Kauhava ✦ Pohjanmaa</span></p>
     </footer>
 </body>

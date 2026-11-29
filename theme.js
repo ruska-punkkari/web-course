@@ -18,7 +18,6 @@
     function paivitaNappi(nappi) {
         const tumma = nykyinen() === 'tumma';
         nappi.textContent = tumma ? '☀ Vaalea tila' : '☾ Tumma tila';
-        nappi.setAttribute('aria-label', tumma ? 'Vaihda vaaleaan tilaan' : 'Vaihda tummaan tilaan');
     }
 
     document.addEventListener('DOMContentLoaded', () => {

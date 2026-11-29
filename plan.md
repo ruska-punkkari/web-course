@@ -12,9 +12,9 @@ Asiakas lähettää huoltopyynnön verkossa. Lomake huomaa virheet ja kertoo sel
 | Tiedosto | Sisältö |
 |---|---|
 | index.html | Etusivu: kuka, mitä tehdään, miten huoltoon pääsee |
-| listing.html | Palvelut ja suuntaa-antavat hinnat |
-| about.html | Huoltopyyntölomake |
-| contact.html | Yhteystiedot, aukioloajat, ajanvaraus |
+| listing.html | Palvelut kurssin rajapinnasta (asiakas 4), haku, suodatus sisällön mukaan ja lajittelu |
+| about.html | Meistä: kuka korjaamoa pyörittää ja miten huoltoon pääsee |
+| contact.html | Huoltopyyntölomake, yhteystiedot ja aukioloajat |
 
 ## Lomakkeen kentät ja tarkistukset
 | Kenttä | Pakollinen | Tarkistus |
@@ -39,3 +39,9 @@ Virheilmoitus näkyy kentän alla omin sanoin. Kun kaikki on kunnossa, lomake n�
 - Tarkat aukioloajat arkisin (briefissä vain "arkisin")
 - Hinnat (nyt arvioita)
 - Saako sivulle kuvia korjaamosta ja tekijöistä
+
+## Rajapinta (E4)
+- Osoite: https://vectorsigma.org/briefer/api/v1, asiakasnumero 4
+- /items: palvelut (name, price_from, duration_h, includes)
+- /customer: yritys, osoite, aukioloajat, yhteyshenkilö ja poikkeukselliset suljetut päivät
+- Sivuilla on varatekstinä samat tiedot, jos rajapinta ei vastaa
