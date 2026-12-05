@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
             seuraava = sivu.next ?? null;
             ladattu = true;
             paivitaSisaltoValinta();
-            suodattimet.hidden = false;
+            suodattimet.classList.remove('odottaa-js');
             nayta();
         } catch (virhe) {
             let syy = 'Ajantasaisia palveluita ei voitu ladata.';

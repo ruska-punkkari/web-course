@@ -14,7 +14,7 @@
 - Lomakkeen siirron contact-sivulle ja uuden Meistä-sivun
 - Asiakkaan muutospyynnön: lomake estää closed_dates-päivät (script.js)
 - E4: rajapinnan haun (api.js), asiakastiedot sivuille (asiakas.js) ja palvelulistan rajapinnasta (listing.js): lataus-, tyhjä- ja virhetila, 429-uudelleenyritys, nullien käsittely ja Näytä lisää
-- E5 osa 1: varahinnasto ilman JS:ää, napit piiloon ilman JS:ää, lomakkeen novalidate JS:ään, logon pienennys, popoverin CSS-ankkurointi, 15 s aikaraja rajapintakutsuille ja performance.md:n pohja
+- E5 osa 1: varahinnasto ilman JS:ää, napit piiloon ilman JS:ää, lomakkeen novalidate JS:ään, logon pienennys, popoverin CSS-ankkurointi, 15 s aikaraja rajapintakutsuille, CLS-korjaus (visibility: hidden) ja performance.md:n pohja
 
 ## Itse tein
 - Sivujen rakenteen ja ensimmäisen version CSS:stä
@@ -26,6 +26,7 @@
 - Kävin läpi ja testasin tekoälyn tekemät jutut
 - Korjasin E1-E3 palautteen perusteella: validaattorivirhe, 320 px leveys, axe-huomiot, lomake contact-sivulle, suodatus ja popover
 - Mittasin ennen-luvut (Network ja Lighthouse) ja testasin sivut JavaScript pois päältä
+- Huomasin Safarillla että lista jäi lataamaan ikuisesti ja Lighthousella performance putosi CLS:n takia
 
 ## Mitä opin
 - Ladataan-teksti HTML:ssä on huono, koska ilman JS:ää se ei lopu koskaan. Parempi laittaa oikea sisältö ja antaa JS:n korvata se

@@ -606,6 +606,10 @@ footer a:visited {
   display: none !important;
 }
 
+.odottaa-js {
+  visibility: hidden;
+}
+
 @media (max-width: 600px) {
   .lomake {
     grid-template-columns: 1fr;
@@ -787,6 +791,7 @@ footer a:visited {
 }
 
 .tilanne {
+  min-height: calc(3 * 1.6em);
   font-weight: 700;
   font-size: var(--font-size-small);
   padding: var(--spacing-1) var(--spacing-2);

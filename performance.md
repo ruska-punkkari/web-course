@@ -24,4 +24,6 @@ Mitattu Chromen incognito-ikkunassa GitHub Pagesista. Network: Disable cache pä
 ## Huomiot
 Sivu oli jo valmiiksi kevyt, koska kuvia on vain logo ja fontit ovat laitteen omia (Verdana, Trebuchet MS). Suurin parannus oli siksi toimivuus ilman JavaScriptiä, ei nopeus.
 
+Ensimmäinen versio huononsi Performancea 100 → 88. Lighthouse näytti CLS 0,247 (raja 0,1). Olin piilottanut soittimen ja teemanapin hidden-attribuutilla, jolloin ne eivät vie tilaa. Kun JS lisäsi ne, header kasvoi ja koko sivu hyppäsi alas. Korjasin vaihtamalla visibility: hidden, jolloin paikka on varattu mutta nappi ei näy eikä siihen pääse. Lisäksi teemanapissa luki aluksi "Teema" ja JS vaihtoi sen pidempään tekstiin, mikä rivitti headerin puhelimella.
+
 Kokeilin myös logon tallentamista täysillä väreillä 80 px kokoisena, mutta siitä tuli 9 kt. Paletilla 2 kt eikä eroa näe.
