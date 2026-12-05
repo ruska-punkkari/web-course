@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sivua ei löydy · Autokorjaamo Hakola</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="https://ruska-punkkari.github.io/web-course/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="https://ruska-punkkari.github.io/web-course/favicon.ico" sizes="32x32">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --tausta: light-dark(#e9e1c9, #0c120e);
+            --tausta-kuvio: light-dark(#d6cba9, #1a261f);
+            --pinta: light-dark(#fffdf5, #18231c);
+            --teksti: light-dark(#1d241f, #e9e3d3);
+            --linkki: light-dark(#1a4f8c, #8ec5ff);
+            --bevel-vaalea: light-dark(#ffffff, #3f5648);
+            --bevel-tumma: light-dark(#8f8670, #040705);
+            --varjo: light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.6));
+            --otsikkopalkki-alku: light-dark(#1f3a2c, #2a4d3a);
+            --otsikkopalkki-loppu: light-dark(#5d8a6c, #12241a);
+            --korostus: #d4a321;
+            --korostus-teksti: #2b1f00;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 16px;
+            font-family: Verdana, Tahoma, Geneva, sans-serif;
+            line-height: 1.6;
+            color: var(--teksti);
+            background-color: var(--tausta);
+            background-image: radial-gradient(var(--tausta-kuvio) 1.2px, transparent 1.6px);
+            background-size: 10px 10px;
+        }
+
+        main {
+            width: 100%;
+            max-width: 560px;
+            background-color: var(--pinta);
+            border: 2px solid;
+            border-color: var(--bevel-vaalea) var(--bevel-tumma) var(--bevel-tumma) var(--bevel-vaalea);
+            box-shadow: 4px 4px 0 var(--varjo);
+            padding: 0 16px 16px;
+        }
+
+        h1 {
+            margin: 0 -16px 16px;
+            padding: 4px 12px;
+            font-family: "Trebuchet MS", Tahoma, sans-serif;
+            font-size: 1.1rem;
+            color: #fffdf5;
+            background: linear-gradient(to right, var(--otsikkopalkki-alku), var(--otsikkopalkki-loppu));
+        }
+
+        a {
+            color: var(--linkki);
+        }
+
+        a:focus-visible {
+            outline: 2px dotted var(--teksti);
+            outline-offset: 2px;
+        }
+
+        .nappi {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 8px 24px;
+            font-weight: 700;
+            color: var(--korostus-teksti);
+            text-decoration: none;
+            background: linear-gradient(to bottom, #fbe39a 0%, var(--korostus) 48%, #b8860b 52%, var(--korostus) 100%);
+            border: 1px solid #7a5a08;
+            border-radius: 999px;
+        }
+
+        .nappi:hover {
+            color: var(--korostus-teksti);
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Virhe 404: sivua ei löydy</h1>
+        <p>Etsimääsi sivua ei ole olemassa. Se on ehkä siirretty, tai osoitteessa on kirjoitusvirhe.</p>
+        <p>Näistä pääset eteenpäin:</p>
+        <ul>
+            <li><a href="https://ruska-punkkari.github.io/web-course/listing.html">Palvelut ja hinnat</a></li>
+            <li><a href="https://ruska-punkkari.github.io/web-course/contact.html">Huoltopyyntö ja yhteystiedot</a></li>
+            <li><a href="https://ruska-punkkari.github.io/web-course/about.html">Tietoa korjaamosta</a></li>
+        </ul>
+        <p><a href="https://ruska-punkkari.github.io/web-course/" class="nappi">Autokorjaamo Hakolan etusivulle</a></p>
+    </main>
+</body>
+</html>

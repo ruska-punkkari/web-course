@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ruska-punkkari.github.io/web-course/sitemap.xml

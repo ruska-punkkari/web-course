@@ -15,6 +15,7 @@
 - Asiakkaan muutospyynnön: lomake estää closed_dates-päivät (script.js)
 - E4: rajapinnan haun (api.js), asiakastiedot sivuille (asiakas.js) ja palvelulistan rajapinnasta (listing.js): lataus-, tyhjä- ja virhetila, 429-uudelleenyritys, nullien käsittely ja Näytä lisää
 - E5 osa 1: varahinnasto ilman JS:ää, napit piiloon ilman JS:ää, lomakkeen novalidate JS:ään, logon pienennys, popoverin CSS-ankkurointi, 15 s aikaraja rajapintakutsuille, CLS-korjaus (visibility: hidden) ja performance.md:n pohja
+- E5 osa 2: otsikot ja kuvaukset joka sivulle, h1 kertoo mikä sivu on, Open Graph ja jakokuva, favicon-setti, robots.txt, sitemap.xml, 404.html ja JSON-LD (AutoRepair)
 
 ## Itse tein
 - Sivujen rakenteen ja ensimmäisen version CSS:stä
@@ -26,9 +27,11 @@
 - Kävin läpi ja testasin tekoälyn tekemät jutut
 - Korjasin E1-E3 palautteen perusteella: validaattorivirhe, 320 px leveys, axe-huomiot, lomake contact-sivulle, suodatus ja popover
 - Mittasin ennen-luvut (Network ja Lighthouse) ja testasin sivut JavaScript pois päältä
-- Huomasin Safarillla että lista jäi lataamaan ikuisesti ja Lighthousella performance putosi CLS:n takia
+- Huomasin Safarilla että lista jäi lataamaan ikuisesti ja Lighthousella että Performance putosi CLS:n takia
 
 ## Mitä opin
+- display: none poistaa elementin asettelusta, visibility: hidden varaa sille paikan. Jos JS lisää jotain näkyviin myöhemmin, display: none aiheuttaa CLS:ää
+- og:image tarvitsee täyden https-osoitteen, ja 404.html:ssä pitää käyttää täysiä osoitteita koska se näytetään missä polussa tahansa
 - Ladataan-teksti HTML:ssä on huono, koska ilman JS:ää se ei lopu koskaan. Parempi laittaa oikea sisältö ja antaa JS:n korvata se
 - fetch ei heitä virhettä 404:stä tai 500:sta, res.ok pitää tarkistaa itse
 - Rajapinnan teksti laitetaan textContentilla, ei innerHTML:llä

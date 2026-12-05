@@ -149,6 +149,9 @@ textarea:focus-visible {
 
 .brand-otsikko {
   margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
   font-size: 1.5rem;
   letter-spacing: 0.02em;
 }
@@ -334,7 +337,7 @@ main > section {
   padding: 0 var(--spacing-4) var(--spacing-4);
 }
 
-main > section > h2:first-child {
+main > section > :is(h1, h2):first-child {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -346,7 +349,7 @@ main > section > h2:first-child {
   text-shadow: 1px 1px 0 rgb(0 0 0 / 0.5);
 }
 
-main > section > h2:first-child::after {
+main > section > :is(h1, h2):first-child::after {
   content: "_ \25A1  \D7" / "";
   font-family: var(--font-body);
   font-size: var(--font-size-small);
@@ -533,7 +536,7 @@ textarea[aria-invalid="false"] {
   padding: var(--spacing-3) var(--spacing-4);
 }
 
-.vahvistus h3 {
+.vahvistus h2 {
   margin-top: 0;
 }
 
@@ -887,7 +890,7 @@ tbody tr[hidden] {
     padding: 0 var(--spacing-2) var(--spacing-3);
   }
 
-  main > section > h2:first-child {
+  main > section > :is(h1, h2):first-child {
     margin: 0 calc(-1 * var(--spacing-2)) var(--spacing-3);
   }
 }
