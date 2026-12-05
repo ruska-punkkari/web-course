@@ -25,6 +25,7 @@
         const stop = document.getElementById('soitin-stop');
         const volume = document.getElementById('soitin-volume');
         if (!soitin || !audio) return;
+        soitin.hidden = false;
 
         audio.volume = Number(lue(AVAIN_VOLUME, '0.4'));
         volume.value = audio.volume;

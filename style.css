@@ -833,6 +833,8 @@ tbody tr[hidden] {
 .valikko {
   position: fixed;
   inset: auto;
+  top: 7rem;
+  left: var(--spacing-4);
   margin: 0;
   padding: 2px;
   min-width: 240px;
@@ -918,4 +920,28 @@ tbody[aria-busy="true"] {
 
 td.palvelu-kesto {
   white-space: nowrap;
+}
+
+@supports (anchor-name: --a) {
+  .valikkonappi {
+    anchor-name: --palvelunappi;
+  }
+
+  .valikko {
+    position-anchor: --palvelunappi;
+    top: calc(anchor(bottom) + 4px);
+    left: anchor(left);
+    position-try-fallbacks: flip-inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

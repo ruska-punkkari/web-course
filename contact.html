@@ -21,7 +21,7 @@
                 <h1 class="brand-otsikko"><a href="index.html" class="brand"><img src="images/logo.png" alt="" width="40" height="40">Autokorjaamo Hakola</a></h1>
                 <div class="ylapalkki-tiedot">
                     <a href="tel:+358401234567">040 123 4567</a>
-                    <div class="soitin" role="group" aria-label="Taustamusiikki">
+                    <div class="soitin" role="group" aria-label="Taustamusiikki" hidden>
                         <button type="button" id="soitin-play" class="soitin-nappi" aria-label="Soita taustamusiikki">▶</button>
                         <button type="button" id="soitin-stop" class="soitin-nappi" aria-label="Pysäytä">■</button>
                         <div class="soitin-naytto" aria-hidden="true">
@@ -34,7 +34,7 @@
                         </label>
                         <audio id="soitin-audio" src="audio/korjaamoblues.mp3" loop preload="metadata"></audio>
                     </div>
-                    <button type="button" id="teemanappi" class="teemanappi">Teema</button>
+                    <button type="button" id="teemanappi" class="teemanappi" hidden>Teema</button>
                 </div>
             </div>
         </div>
@@ -72,7 +72,11 @@
             <p>Täytä lomake, niin soitamme ja sovimme ajan. Kiireellisissä asioissa soita suoraan. Mitä tarkemmin kuvaat vian, sitä nopeammin osaamme varata oikeat osat ja ajan.</p>
             <p>Tähdellä (*) merkityt kentät ovat pakollisia.</p>
 
-            <form id="lomake" class="lomake" novalidate>
+            <noscript>
+                <p class="tilanne">Lomakkeen lähettäminen tarvitsee JavaScriptin. Voit myös soittaa <a href="tel:+358401234567">040 123 4567</a> tai lähettää sähköpostia <a href="mailto:info@hakola.example">info@hakola.example</a>.</p>
+            </noscript>
+
+            <form id="lomake" class="lomake">
                 <div class="kentta">
                     <label for="rekisteri">Rekisterinumero *</label>
                     <input type="text" id="rekisteri" name="rekisteri" required pattern="[A-Za-zÅÄÖåäö]{1,3}-?[0-9]{1,3}" maxlength="7" placeholder="ABC-123" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="rekisteri-virhe">

@@ -1,5 +1,6 @@
 const API_OSOITE = 'https://vectorsigma.org/briefer/api/v1';
 const ASIAKASNUMERO = 4;
+const AIKARAJA_MS = 15000;
 
 class HttpVirhe extends Error {
     constructor(status, odotusSekunteina) {
@@ -24,7 +25,7 @@ function rakennaOsoite(polku, parametrit = {}) {
 }
 
 async function haeJSON(url) {
-    const vastaus = await fetch(url);
+    const vastaus = await fetch(url, { signal: AbortSignal.timeout(AIKARAJA_MS) });
     if (!vastaus.ok) {
         let sekunnit = Number(vastaus.headers.get('Retry-After'));
         if (!sekunnit) {

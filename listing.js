@@ -10,12 +10,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const yritaUudelleen = document.getElementById('yrita-uudelleen');
     const lisaaRivi = document.getElementById('lisaa-rivi');
     const naytaLisaa = document.getElementById('nayta-lisaa');
+    const suodattimet = document.querySelector('.suodattimet');
     if (!tbody) return;
 
     let palvelut = [];
     let yhteensa = 0;
     let seuraava = null;
     let ladataan = false;
+    let ladattu = false;
 
     const parametrit = new URLSearchParams(location.search);
     haku.value = parametrit.get('haku') ?? '';
@@ -79,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function nayta() {
+        if (!ladattu) return;
         const hakusana = haku.value.trim().toLocaleLowerCase('fi');
         const osuvat = palvelut.filter((palvelu) => {
             const teksti = [nimi(palvelu), ...sisalto(palvelu)].join(' ').toLocaleLowerCase('fi');
@@ -131,11 +134,16 @@ document.addEventListener('DOMContentLoaded', () => {
             palvelut = palvelut.concat(uudet);
             yhteensa = typeof sivu.total === 'number' ? Math.max(sivu.total, palvelut.length) : palvelut.length;
             seuraava = sivu.next ?? null;
+            ladattu = true;
             paivitaSisaltoValinta();
+            suodattimet.hidden = false;
             nayta();
         } catch (virhe) {
-            const syy = virhe.status === 429 ? 'Palvelin on liian kiireinen.' : 'Palveluita ei voitu ladata.';
-            kerro(`${syy} Yritä hetken päästä uudelleen tai soita meille: 040 123 4567.`, { virhe: true });
+            let syy = 'Ajantasaisia palveluita ei voitu ladata.';
+            if (virhe.name === 'TimeoutError') syy = 'Palvelin ei vastannut ajoissa.';
+            if (virhe.status === 429) syy = 'Palvelin on liian kiireinen.';
+            const vara = ensimmainen ? ' Alla on tallennettu hinnasto 5.12.2026.' : '';
+            kerro(`${syy} Yritä hetken päästä uudelleen tai soita meille: 040 123 4567.${vara}`, { virhe: true });
             virhetoiminnot.hidden = false;
         } finally {
             ladataan = false;

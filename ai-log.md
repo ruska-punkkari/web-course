@@ -12,7 +12,9 @@
 - Palveluiden haun, suodatuksen ja lajittelun (listing.js) ja statusrivin
 - Popover-valikon (valikko.js)
 - Lomakkeen siirron contact-sivulle ja uuden Meistä-sivun
+- Asiakkaan muutospyynnön: lomake estää closed_dates-päivät (script.js)
 - E4: rajapinnan haun (api.js), asiakastiedot sivuille (asiakas.js) ja palvelulistan rajapinnasta (listing.js): lataus-, tyhjä- ja virhetila, 429-uudelleenyritys, nullien käsittely ja Näytä lisää
+- E5 osa 1: varahinnasto ilman JS:ää, napit piiloon ilman JS:ää, lomakkeen novalidate JS:ään, logon pienennys, popoverin CSS-ankkurointi, 15 s aikaraja rajapintakutsuille ja performance.md:n pohja
 
 ## Itse tein
 - Sivujen rakenteen ja ensimmäisen version CSS:stä
@@ -23,8 +25,10 @@
 - Korjasin opettajan palautteen perusteella: värimuuttujat nimetty käyttötarkoituksen mukaan, lisätty dark mode ja moodboard
 - Kävin läpi ja testasin tekoälyn tekemät jutut
 - Korjasin E1-E3 palautteen perusteella: validaattorivirhe, 320 px leveys, axe-huomiot, lomake contact-sivulle, suodatus ja popover
+- Mittasin ennen-luvut (Network ja Lighthouse) ja testasin sivut JavaScript pois päältä
 
 ## Mitä opin
+- Ladataan-teksti HTML:ssä on huono, koska ilman JS:ää se ei lopu koskaan. Parempi laittaa oikea sisältö ja antaa JS:n korvata se
 - fetch ei heitä virhettä 404:stä tai 500:sta, res.ok pitää tarkistaa itse
 - Rajapinnan teksti laitetaan textContentilla, ei innerHTML:llä
 - Flex on yhteen suuntaan, grid kahteen

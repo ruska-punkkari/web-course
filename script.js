@@ -5,7 +5,9 @@ const paivaKentta = document.getElementById('paiva');
 const paivaOhje = document.getElementById('paiva-ohje');
 const kosketut = new Set();
 
-const OHJE = 'Arkipäivä. Lauantai sopimuksen mukaan, sunnuntaisin suljettu.';
+const OHJE_PERUS = 'Arkipäivä. Lauantai sopimuksen mukaan, sunnuntaisin suljettu.';
+let ohje = OHJE_PERUS;
+let suljetutPaivat = new Set();
 
 function tanaan() {
     const nyt = new Date();
@@ -55,12 +57,13 @@ const tarkistukset = {
         return kentta.validity.typeMismatch ? 'Tarkista sähköpostiosoite, esim. nimi@esimerkki.fi.' : '';
     },
     paiva(kentta) {
-        paivaOhje.textContent = OHJE;
+        paivaOhje.textContent = ohje;
         const arvo = kentta.value;
         if (!arvo) return kentta.validity.badInput ? 'Päivämäärä on virheellinen.' : 'Valitse toivottu päivä.';
         if (arvo < tanaan()) return 'Tämä päivä on jo mennyt. Valitse tänään tai myöhemmin oleva päivä.';
         const viikonpaiva = new Date(arvo + 'T12:00').getDay();
         if (viikonpaiva === 0) return 'Olemme sunnuntaisin suljettu. Valitse toinen päivä.';
+        if (suljetutPaivat.has(arvo)) return `Korjaamo on suljettu ${muotoilePaiva(arvo)}. Valitse toinen päivä.`;
         if (viikonpaiva === 6) paivaOhje.textContent = 'Lauantai käy sopimuksen mukaan. Vahvistamme sen puhelimessa.';
         return '';
     }
@@ -112,7 +115,26 @@ function naytaYhteenveto(pyynto) {
     }
 }
 
+lomake.noValidate = true;
 paivaKentta.min = tanaan();
+
+haeAsiakas()
+    .then((asiakas) => {
+        const paivat = (Array.isArray(asiakas.closed_dates) ? asiakas.closed_dates : [])
+            .map((p) => (typeof p === 'string' ? p : p?.date))
+            .filter((p) => muotoilePaiva(p) !== null);
+        suljetutPaivat = new Set(paivat);
+        const tulevat = paivat.filter((p) => p >= tanaan()).sort();
+        if (tulevat.length > 0) {
+            ohje = `${OHJE_PERUS} Lisäksi suljettu: ${tulevat.map(muotoilePaiva).join(', ')}.`;
+        }
+    })
+    .catch(() => {
+        ohje = `${OHJE_PERUS} Poikkeuksellisia suljettuja päiviä ei saatu ladattua, joten vahvistamme päivän puhelimessa.`;
+    })
+    .finally(() => {
+        tarkista(paivaKentta, kosketut.has('paiva'));
+    });
 tarkistaKaikki(false);
 
 lomake.addEventListener('input', (e) => {

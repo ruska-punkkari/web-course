@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function sijoita() {
+        if (CSS.supports('anchor-name: --a')) return;
         const paikka = nappi.getBoundingClientRect();
         const vasen = Math.min(paikka.left, window.innerWidth - valikko.offsetWidth - 8);
         valikko.style.top = `${paikka.bottom + 4}px`;

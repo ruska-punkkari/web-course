@@ -21,7 +21,7 @@
                 <h1 class="brand-otsikko"><a href="index.html" class="brand"><img src="images/logo.png" alt="" width="40" height="40">Autokorjaamo Hakola</a></h1>
                 <div class="ylapalkki-tiedot">
                     <a href="tel:+358401234567">040 123 4567</a>
-                    <div class="soitin" role="group" aria-label="Taustamusiikki">
+                    <div class="soitin" role="group" aria-label="Taustamusiikki" hidden>
                         <button type="button" id="soitin-play" class="soitin-nappi" aria-label="Soita taustamusiikki">▶</button>
                         <button type="button" id="soitin-stop" class="soitin-nappi" aria-label="Pysäytä">■</button>
                         <div class="soitin-naytto" aria-hidden="true">
@@ -34,7 +34,7 @@
                         </label>
                         <audio id="soitin-audio" src="audio/korjaamoblues.mp3" loop preload="metadata"></audio>
                     </div>
-                    <button type="button" id="teemanappi" class="teemanappi">Teema</button>
+                    <button type="button" id="teemanappi" class="teemanappi" hidden>Teema</button>
                 </div>
             </div>
         </div>
@@ -72,10 +72,10 @@
             <p>Hinnat ovat suuntaa-antavia alkaen-hintoja. Tarkka hinta selviää, kun olemme nähneet auton.</p>
 
             <noscript>
-                <p class="tilanne">Palveluluettelo tarvitsee JavaScriptin. Soita meille, niin kerromme hinnat: <a href="tel:+358401234567">040 123 4567</a>.</p>
+                <p>Haku ja järjestäminen tarvitsevat JavaScriptin. Koko hinnasto on alla.</p>
             </noscript>
 
-            <div class="suodattimet" role="search" aria-label="Hae ja suodata palveluita">
+            <div class="suodattimet" role="search" aria-label="Hae ja suodata palveluita" hidden>
                 <div class="kentta">
                     <label for="haku">Hae palvelua</label>
                     <input type="search" id="haku" placeholder="esim. jarru" autocomplete="off">
@@ -98,10 +98,10 @@
                 </div>
             </div>
 
-            <p id="tilanne" class="tilanne" role="status">Ladataan palveluita…</p>
+            <p id="tilanne" class="tilanne" role="status">Hinnasto 5.12.2026. Ajantasaisen hinnan saat soittamalla <a href="tel:+358401234567">040 123 4567</a>.</p>
             <p id="virhetoiminnot" hidden><button type="button" id="yrita-uudelleen" class="nappi">Yritä uudelleen</button></p>
 
-            <div class="taulukko-kaari" id="taulukko" hidden>
+            <div class="taulukko-kaari" id="taulukko">
                 <table>
                     <caption>Hinnasto (sis. alv)</caption>
                     <thead>
@@ -111,7 +111,79 @@
                             <th scope="col">Hinta alkaen</th>
                         </tr>
                     </thead>
-                    <tbody id="palvelut"></tbody>
+                    <tbody id="palvelut">
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Etujarrupalat</span>
+                            <small class="palvelu-sisaltaa">Sisältää: turvatarkastus, osat, vanhojen osien kierrätys</small>
+                            </td>
+                            <td class="palvelu-kesto">1,5 h</td>
+                            <td class="palvelu-hinta">165 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Määräaikaishuolto</span>
+                            <small class="palvelu-sisaltaa">Sisältää: pesu, vanhojen osien kierrätys, osat</small>
+                            </td>
+                            <td class="palvelu-kesto">4 h</td>
+                            <td class="palvelu-hinta">375 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Katsastuskunnostus</span>
+                            <small class="palvelu-sisaltaa">Sisältää: koeajo, pesu, turvatarkastus</small>
+                            </td>
+                            <td class="palvelu-kesto">1 h</td>
+                            <td class="palvelu-hinta">115 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Kytkimen vaihto</span>
+                            <small class="palvelu-sisaltaa">Sisältää: työ, osat, vanhojen osien kierrätys, pesu</small>
+                            </td>
+                            <td class="palvelu-kesto">6 h</td>
+                            <td class="palvelu-hinta">Kysy hinta</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Vianhaku</span>
+                            <small class="palvelu-sisaltaa">Sisältää: pesu, osat, työ, turvatarkastus</small>
+                            </td>
+                            <td class="palvelu-kesto">1 h</td>
+                            <td class="palvelu-hinta">80 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Jarrujen kunnostus</span>
+                            <small class="palvelu-sisaltaa">Sisältää: koeajo, työ, turvatarkastus</small>
+                            </td>
+                            <td class="palvelu-kesto">3 h</td>
+                            <td class="palvelu-hinta">225 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Maatalouskoneen korjaus</span>
+                            <small class="palvelu-sisaltaa">Sisältää: koeajo, työ</small>
+                            </td>
+                            <td class="palvelu-kesto">Arvioidaan</td>
+                            <td class="palvelu-hinta">Kysy hinta</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Renkaanvaihto</span>
+                            <small class="palvelu-sisaltaa">Sisältää: vanhojen osien kierrätys, työ, osat, pesu</small>
+                            </td>
+                            <td class="palvelu-kesto">0,5 h</td>
+                            <td class="palvelu-hinta">45 €</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="palvelu-nimi">Perushuolto</span>
+                            </td>
+                            <td class="palvelu-kesto">2 h</td>
+                            <td class="palvelu-hinta">220 €</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
 

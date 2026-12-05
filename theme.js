@@ -23,6 +23,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         const nappi = document.getElementById('teemanappi');
         if (!nappi) return;
+        nappi.hidden = false;
         paivitaNappi(nappi);
         nappi.addEventListener('click', () => {
             const uusi = nykyinen() === 'tumma' ? 'vaalea' : 'tumma';
