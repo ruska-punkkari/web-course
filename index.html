@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fi">
 
@@ -26,6 +27,7 @@
     <script src="valikko.js" defer></script>
     <script src="api.js" defer></script>
     <script src="asiakas.js" defer></script>
+    <script src="uutiset.js" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -141,6 +143,23 @@
             <p>Täytä huoltopyyntö verkossa: kerro rekisterinumero, vika ja toivottu päivä. Soitamme sinulle takaisin ja
                 vahvistamme ajan.</p>
             <p><a href="contact.html#huoltopyynto" class="nappi">Tee huoltopyyntö</a></p>
+        </section>
+        <section id="news" aria-labelledby="uutiset-otsikko">
+            <h2 id="uutiset-otsikko">Uutiset</h2>
+            <p id="uutiset-tila" class="tilanne" role="status">Korjaamon ajankohtaiset uutiset ja tarjoukset.</p>
+            <noscript>
+                <p>Uutiset tarvitsevat JavaScriptin. Kysy ajankohtaisista tarjouksista puhelimitse: <a href="tel:+358401234567">040 123 4567</a>.</p>
+            </noscript>
+            <p id="uutiset-virhe" hidden><button type="button" id="uutiset-uudelleen" class="nappi">Yritä uudelleen</button></p>
+            <div id="uutislista" class="uutiset"></div>
+            <template id="uutispohja">
+                <article class="uutinen" data-id="" data-read="false">
+                    <p class="uutinen-tiedot"><span class="uutinen-paiva"></span> <span class="uutinen-uusi">Uusi</span></p>
+                    <h3 class="uutinen-otsikko"></h3>
+                    <p class="uutinen-teksti"></p>
+                    <button type="button" class="uutinen-nappi nappi-toissijainen nappi">Merkitse luetuksi</button>
+                </article>
+            </template>
         </section>
     </main>
 

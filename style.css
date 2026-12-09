@@ -953,3 +953,47 @@ td.palvelu-kesto {
     scroll-behavior: auto !important;
   }
 }
+
+.uutiset {
+  display: grid;
+  gap: var(--spacing-3);
+}
+
+.uutinen {
+  padding: var(--spacing-3);
+  background: linear-gradient(to bottom, var(--pinta), var(--pinta-raita));
+  border: 2px solid;
+  border-color: var(--bevel-vaalea) var(--bevel-tumma) var(--bevel-tumma) var(--bevel-vaalea);
+  border-left: 5px solid var(--korostus);
+}
+
+.uutinen h3 {
+  margin: 0 0 var(--spacing-1);
+  font-size: var(--font-size-large);
+}
+
+.uutinen p {
+  margin: 0 0 var(--spacing-2);
+}
+
+.uutinen-tiedot {
+  font-size: var(--font-size-small);
+  color: var(--teksti-heikko);
+}
+
+.uutinen-uusi {
+  display: inline-block;
+  padding: 0 var(--spacing-2);
+  font-weight: 700;
+  color: var(--korostus-teksti);
+  background-color: var(--korostus);
+}
+
+.uutinen[data-read="true"] {
+  border-left-color: var(--reuna);
+  opacity: 0.75;
+}
+
+.uutinen[data-read="true"] .uutinen-uusi {
+  display: none;
+}
