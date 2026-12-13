@@ -17,6 +17,8 @@
 - E5 osa 1: varahinnasto ilman JS:ää, napit piiloon ilman JS:ää, lomakkeen novalidate JS:ään, logon pienennys, popoverin CSS-ankkurointi, 15 s aikaraja rajapintakutsuille, CLS-korjaus (visibility: hidden) ja performance.md:n pohja
 - E5 osa 2: otsikot ja kuvaukset joka sivulle, h1 kertoo mikä sivu on, Open Graph ja jakokuva, favicon-setti, robots.txt, sitemap.xml, 404.html ja JSON-LD (AutoRepair)
 - Live-tehtävä: uutiset etusivulle /news-rajapinnasta, luettu-tila muistetaan localStorageen (uutiset.js)
+- E6: Claude auttoi muotoilemaan testiraportit ja selitti DevToolsin virheet (väärä perusosoite ja väärä asiakasnumero). Testauksen ja havainnot tein itse.
+
 
 ## Itse tein
 - Sivujen rakenteen ja ensimmäisen version CSS:stä
