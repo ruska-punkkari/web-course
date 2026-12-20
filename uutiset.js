@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!lista) return;
 
     const LUETUT_AVAIN = 'hakola-luetut-uutiset';
+    const NAYTETTAVIA = 3;
     let uutiset = [];
 
     function lueLuetut() {
@@ -55,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
             paikka.remove();
         }
 
-        kortti.querySelector('.uutinen-otsikko').textContent = uutinen.title?.trim() || 'Uutinen';
+        kortti.querySelector('.uutinen-otsikko').textContent = typeof uutinen.title === 'string' && uutinen.title.trim() ? uutinen.title : 'Uutinen';
         const teksti = kortti.querySelector('.uutinen-teksti');
         if (typeof uutinen.text === 'string' && uutinen.text.trim()) teksti.textContent = uutinen.text;
         else teksti.remove();
@@ -86,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     tila.textContent = `Palvelin on kiireinen. Yritetään uudelleen ${sekunnit} sekunnin kuluttua…`;
                 },
             });
-            uutiset = (Array.isArray(vastaus.items) ? vastaus.items : []).filter((u) => u && u.id != null);
+            uutiset = (Array.isArray(vastaus.items) ? vastaus.items : []).filter((u) => u && u.id != null).slice(0, NAYTETTAVIA);
             const luetut = lueLuetut();
             lista.replaceChildren(...uutiset.map((u) => teeKortti(u, luetut)));
             kerroTila();

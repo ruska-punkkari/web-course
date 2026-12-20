@@ -234,6 +234,7 @@ textarea:focus-visible {
 }
 
 .tiedote {
+  position: relative;
   background-color: var(--footer-tausta);
   color: var(--korostus);
   font-family: var(--font-heading);
@@ -996,4 +997,60 @@ td.palvelu-kesto {
 
 .uutinen[data-read="true"] .uutinen-uusi {
   display: none;
+}
+
+.tiedote:hover p,
+.tiedote:focus-within p,
+.tiedote.pysaytetty p {
+  animation-play-state: paused;
+}
+
+.tiedote-nappi {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-2);
+  z-index: 1;
+  transform: translateY(-50%);
+  min-width: 5.5em;
+  padding: 0 var(--spacing-3);
+  line-height: 1.5;
+  font-size: var(--font-size-small);
+  border-radius: 0;
+  color: var(--navinappi-teksti);
+  text-shadow: none;
+  background: linear-gradient(to bottom, var(--navipalkki-ylla), var(--navipalkki-alla));
+  border: 2px solid;
+  border-color: var(--bevel-vaalea) var(--bevel-tumma) var(--bevel-tumma) var(--bevel-vaalea);
+  box-shadow: -12px 0 12px var(--footer-tausta);
+}
+
+.tiedote-nappi:active {
+  transform: translateY(-50%);
+  border-color: var(--bevel-tumma) var(--bevel-vaalea) var(--bevel-vaalea) var(--bevel-tumma);
+  box-shadow: -12px 0 12px var(--footer-tausta);
+}
+
+.palvelut a,
+.palvelut a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.palvelut a::after {
+  content: " →" / "";
+}
+
+.palvelut li:has(a:hover),
+.palvelut li:has(a:focus-visible) {
+  border-color: var(--korostus);
+}
+
+.palvelut a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiedote-nappi {
+    display: none;
+  }
 }
