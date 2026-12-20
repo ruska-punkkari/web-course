@@ -16,8 +16,8 @@ Sivusto: https://ruska-punkkari.github.io/web-course/
 
 Sivua testasi kolme kurssikaveria. Alla kaikki havainnot ja mitä niille tein.
 
-- **Liikkuva tiedotenauha häiritsi lukemista, eikä sitä saanut pysäytettyä.** Testaaja oli oikeassa, ja tämä on myös saavutettavuusvaatimus. Nauhassa on nyt Pysäytä-nappi, ja se pysähtyy myös kun hiiri on sen päällä. Valinta muistetaan sivulta toiselle (commit [LISÄÄ]).
-- **Mitä teemme -laatikot näyttivät klikattavilta, mutta eivät tehneet mitään.** Nyt ne ovat linkkejä, jotka vievät suoraan hinnastoon kyseisellä haulla (commit [LISÄÄ]).
+- **Liikkuva tiedotenauha häiritsi lukemista, eikä sitä saanut pysäytettyä.** Testaaja oli oikeassa, ja tämä on myös saavutettavuusvaatimus. Nauhassa on nyt Pysäytä-nappi, ja se pysähtyy myös kun hiiri on sen päällä. Valinta muistetaan sivulta toiselle (commit [6fc8f97](https://github.com/ruska-punkkari/web-course/commit/6fc8f97)).
+- **Mitä teemme -laatikot näyttivät klikattavilta, mutta eivät tehneet mitään.** Nyt ne ovat linkkejä, jotka vievät suoraan hinnastoon kyseisellä haulla (commit [6fc8f97](https://github.com/ruska-punkkari/web-course/commit/6fc8f97)).
 - **Ikkunalaatikoiden _ □ × -kuvakkeet näyttävät napeilta.** Ei muutettu: ne ovat sivuston retroilmeen tunnusmerkki. Niihin ei pääse näppäimistöllä eikä ruudunlukija lue niitä, joten ne eivät haittaa sivun käyttöä.
 - **Lomake ei estänyt suljettuja päiviä.** Yksi testaaja testasi vanhemman version, jossa 17.12. kelpasi vielä varauspäiväksi. Tämä oli jo korjattu teidän muutospyynnön myötä (commit [fa2a23b](https://github.com/ruska-punkkari/web-course/commit/fa2a23b)).
 - **Hakola FM -soittimen tarkoitus jäi epäselväksi.** Ei poistettu: soitin ei koskaan käynnisty itsestään, se on pienempi kuin Tilaa huolto -nappi ja se kuuluu sivuston tunnelmaan. Jos se tuntuu teistä turhalta, sen voi poistaa helposti.
