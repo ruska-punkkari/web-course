@@ -19,6 +19,7 @@
 - Live-tehtävä: uutiset etusivulle /news-rajapinnasta, luettu-tila muistetaan localStorageen (uutiset.js)
 - Lopullinen palautus: tiedotenauhan pysäytysnappi ja Mitä teemme -laatikot linkeiksi käyttäjätestin perusteella, live-tehtävän korjaus (3 tuoreinta uutista) ja handover.md:n pohja
 - E6 korjaus: vertaisraportit uusiksi vaadituilla otsikoilla (Ensivilkaisu, Tehtävät, Löydökset, Mikä toimi) ja a11y.md tehty AI:n kanssa. Havainnot ja testit ovat omiani, AI auttoi muotoilussa ja tarkisti commit-viittaukset
+- Lopputarkistus: AI ajoi axen 320 px leveydellä ja löysi, ettei vaakasuunnassa vieritettävään hinnastoon päässyt näppäimistöllä. Korjattu tabindex="0" ja role="region"
 - E6: Claude auttoi muotoilemaan testiraportit ja selitti DevToolsin virheet (väärä perusosoite ja väärä asiakasnumero). Testauksen ja havainnot tein itse.
 
 
